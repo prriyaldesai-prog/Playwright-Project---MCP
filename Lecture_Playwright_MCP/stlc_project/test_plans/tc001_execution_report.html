@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Execution Report: TC-001</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif; 
+            background-color: #f4f7f6; 
+            margin: 0; 
+            padding: 40px 20px; 
+            color: #333; 
+        }
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 40px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+        }
+        h1 { 
+            color: #2c3e50; 
+            border-bottom: 2px solid #3498db; 
+            padding-bottom: 10px; 
+            margin-top: 0;
+            text-align: center;
+        }
+        .status-container {
+            text-align: center;
+            margin: 25px 0;
+        }
+        .status-pass { 
+            color: white; 
+            background-color: #27ae60; 
+            padding: 10px 30px; 
+            border-radius: 30px; 
+            font-weight: bold; 
+            letter-spacing: 1px;
+            font-size: 1.1em;
+            display: inline-block; 
+        }
+        .details-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 30px; 
+        }
+        .details-table th, .details-table td { 
+            padding: 15px; 
+            border: 1px solid #e1e8ed; 
+            text-align: left; 
+        }
+        .details-table th { 
+            background-color: #f8f9fa; 
+            width: 30%; 
+            color: #34495e; 
+            font-weight: 600;
+        }
+        .steps { 
+            background-color: #f8fafc; 
+            border-left: 4px solid #3498db; 
+            padding: 20px 25px; 
+            margin: 30px 0; 
+            border-radius: 0 4px 4px 0;
+        }
+        .steps h3 {
+            margin-top: 0;
+            color: #2980b9;
+        }
+        .steps ol { 
+            margin: 0; 
+            padding-left: 20px; 
+        }
+        .steps li {
+            margin-bottom: 8px;
+        }
+        .result-highlight {
+            color: #e67e22;
+            background-color: #fff3e0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: right;
+            font-size: 0.9em;
+            color: #95a5a6;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Single Test Execution Report</h1>
+        
+        <div class="status-container">
+            <div class="status-pass">STATUS: PASS ✔️</div>
+        </div>
+
+        <table class="details-table">
+            <tr>
+                <th>Test Case ID</th>
+                <td><strong>TC-001</strong></td>
+            </tr>
+            <tr>
+                <th>Title</th>
+                <td>Invalid Login with Incorrect Standard Credentials</td>
+            </tr>
+            <tr>
+                <th>Execution Date</th>
+                <td>2026-03-18</td>
+            </tr>
+            <tr>
+                <th>Target URL</th>
+                <td><a href="https://app.vwo.com/#/login" target="_blank" style="color: #3498db; text-decoration: none;">https://app.vwo.com/#/login</a></td>
+            </tr>
+            <tr>
+                <th>Tool Used</th>
+                <td>Playwright MCP (Interactive Session)</td>
+            </tr>
+        </table>
+
+        <div class="steps">
+            <h3>Execution Steps Performed:</h3>
+            <ol>
+                <li>Navigated to the application login URL.</li>
+                <li>Located the "Email address" field and entered: <code>invalid_user@dummy.com</code></li>
+                <li>Located the "Password" field and entered: <code>WrongPass123!</code></li>
+                <li>Clicked the "Sign in" button.</li>
+                <li>Waited for the UI validation message.</li>
+            </ol>
+        </div>
+
+        <table class="details-table">
+            <tr>
+                <th>Expected Result</th>
+                <td>An error message stating that the credentials don't match should be displayed, and login blocked.</td>
+            </tr>
+            <tr>
+                <th>Actual Result</th>
+                <td>The system successfully blocked the login and displayed an orange notification box reading: <br><br> <span class="result-highlight">"Your email, password, IP address or location did not match"</span>.</td>
+            </tr>
+        </table>
+        
+        <div class="footer">
+            Execution Confirmed • QA Automation Layer
+        </div>
+    </div>
+</body>
+</html>

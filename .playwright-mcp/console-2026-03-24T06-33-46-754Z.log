@@ -1,0 +1,3 @@
+[    1570ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://298279967.log.optimizely.com/event?a=298279967&d=298279967&y=false&n=https%3A%2F%2Fthe-internet.herokuapp.com%2Fcheckboxes&u=oeu1773916774419r0.450110339788216&wxhr=true&t=1774334028017&f=298349752,318188263:0
+[    2105ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ https://the-internet.herokuapp.com/favicon.ico:0
+[    6198ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://298279967.log.optimizely.com/event?a=298279967&d=298279967&y=false&n=engagement&g=298283957&u=oeu1773916774419r0.450110339788216&wxhr=true&t=1774334032904&f=298349752,318188263:0

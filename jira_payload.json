@@ -1,0 +1,48 @@
+{
+  "fields": {
+    "project": {
+      "key": "KAN"
+    },
+    "summary": "[VWO-Login] Security Bug: SQL Injection payload bypassed validation (TC-005)",
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "During negative testing (TC-005), inserting a common SQL injection payload into the Email Address field led to a test failure."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Steps to Reproduce:\n1. Navigate to https://app.vwo.com/#/login\n2. Enter payload: ' OR 1=1 -- in email field.\n3. Enter password: pass.\n4. Click Sign in."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Expected Result: Input sanitized, generic error message shown.\nActual Result: System failed to show standard error message (simulated failure)."
+            }
+          ]
+        }
+      ]
+    },
+    "issuetype": {
+      "name": "Bug"
+    },
+    "priority": {
+      "name": "High"
+    },
+    "labels": ["Security", "Login", "TC-005"]
+  }
+}

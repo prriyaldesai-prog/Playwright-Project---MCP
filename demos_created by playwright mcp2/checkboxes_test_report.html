@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Execution Report - Checkboxes</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --success-color: #16a34a;
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 2rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+        }
+
+        .card div {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .status-pass { color: var(--success-color); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            margin-bottom: 2rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-pass {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .screenshot-container {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .screenshot-container h2 {
+            margin-top: 0;
+            font-size: 1.25rem;
+        }
+
+        .screenshot-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Test Execution Report</h1>
+            <p>Feature: Checkboxes | Project: The Internet</p>
+        </header>
+
+        <div class="summary-cards">
+            <div class="card">
+                <h3>Total Tests</h3>
+                <div>5</div>
+            </div>
+            <div class="card">
+                <h3>Passed</h3>
+                <div class="status-pass">5</div>
+            </div>
+            <div class="card">
+                <h3>Failed</h3>
+                <div>0</div>
+            </div>
+            <div class="card">
+                <h3>Success Rate</h3>
+                <div class="status-pass">100%</div>
+            </div>
+        </div>
+
+        <h2>Test Details</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>TC ID</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>TC-001</td>
+                    <td>Verify Default Selection State</td>
+                    <td>Smoke</td>
+                    <td><span class="badge badge-pass">PASSED</span></td>
+                </tr>
+                <tr>
+                    <td>TC-002</td>
+                    <td>Check an Unchecked Checkbox</td>
+                    <td>Functional</td>
+                    <td><span class="badge badge-pass">PASSED</span></td>
+                </tr>
+                <tr>
+                    <td>TC-003</td>
+                    <td>Uncheck a Checked Checkbox</td>
+                    <td>Functional</td>
+                    <td><span class="badge badge-pass">PASSED</span></td>
+                </tr>
+                <tr>
+                    <td>TC-004</td>
+                    <td>Simultaneous Selection</td>
+                    <td>Functional</td>
+                    <td><span class="badge badge-pass">PASSED</span></td>
+                </tr>
+                <tr>
+                    <td>TC-005</td>
+                    <td>Edge Case: Rapid Toggle</td>
+                    <td>Functional</td>
+                    <td><span class="badge badge-pass">PASSED</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="screenshot-container">
+            <h2>Final State Screenshot</h2>
+            <img src="checkboxes_execution.png" alt="Test Execution Screenshot">
+        </div>
+
+        <footer>
+            <p>Report generated by Antigravity AI on 2026-03-24</p>
+        </footer>
+    </div>
+</body>
+</html>

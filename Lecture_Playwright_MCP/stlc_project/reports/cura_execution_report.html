@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CURA Healthcare Test Execution Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 40px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            padding: 40px;
+            border-radius: 24px;
+            color: white;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: var(--card);
+            padding: 24px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .table-card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: #f1f5f9;
+            padding: 16px 24px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 20px 24px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-block;
+        }
+        .status-pass { background: #d1fae5; color: #065f46; }
+        .status-fail { background: #fee2e2; color: #991b1b; }
+        
+        .premium-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <span class="premium-tag">AUTOMATED TEST REPORT</span>
+                <h1 style="margin: 12px 0 4px 0;">CURA Healthcare Service</h1>
+                <p style="opacity: 0.9; margin: 0;">Make Appointment Flow Execution Results</p>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-size: 24px; font-weight: 700;">25/03/2026</div>
+                <div style="opacity: 0.8; font-size: 14px;">Environment: Production</div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" style="color: var(--primary);">10</div>
+                <div class="stat-label">TOTAL TESTS</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" style="color: var(--success);">10</div>
+                <div class="stat-label">PASSED</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" style="color: var(--danger);">0</div>
+                <div class="stat-label">FAILED</div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>TC ID</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight: 600;">TC-001</td>
+                        <td>Successful Appointment Booking (Happy Path)</td>
+                        <td>Smoke</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">TC-002</td>
+                        <td>Hongkong + Medicaid + Readmission</td>
+                        <td>Functional</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">TC-003</td>
+                        <td>Seoul + None + No readmission</td>
+                        <td>Functional</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">TC-004</td>
+                        <td>Readmission Checkbox Value Verification</td>
+                        <td>Functional</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">TC-005</td>
+                        <td>"Go to Homepage" Link Redirection</td>
+                        <td>Functional</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">TC-006</td>
+                        <td>Facility Dropdown Options Verification</td>
+                        <td>Functional</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">TC-007</td>
+                        <td>Radio Button Mutual Exclusivity</td>
+                        <td>Functional</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">TC-008</td>
+                        <td>Negative: Empty Visit Date Validation</td>
+                        <td>Negative</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">TC-009</td>
+                        <td>Negative: Login with Invalid Credentials</td>
+                        <td>Negative</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">TC-010</td>
+                        <td>History Page Records Verification</td>
+                        <td>Functional</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

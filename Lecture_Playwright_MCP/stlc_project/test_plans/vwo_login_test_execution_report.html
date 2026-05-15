@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Execution Report: VWO Login Page</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f7fa;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ecf0f1;
+            text-align: left;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: #34495e;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #fafbfc;
+        }
+        .fail-text {
+            color: #e74c3c;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .metric-box {
+            display: flex;
+            justify-content: space-around;
+            background-color: #fcfefe;
+            border: 1px solid #e1e8ed;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .metric {
+            display: flex;
+            flex-direction: column;
+        }
+        .metric-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .metric-label {
+            color: #7f8c8d;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .value-fail { color: #e74c3c; }
+        .value-pass { color: #2ecc71; }
+        .issues-list {
+            background-color: #fff3f3;
+            border-left: 4px solid #e74c3c;
+            padding: 15px 20px;
+            margin: 15px 0;
+        }
+        .recommendations {
+            background-color: #f0f7f4;
+            border-left: 4px solid #2ecc71;
+            padding: 15px 20px;
+            margin: 15px 0;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: right;
+            font-style: italic;
+            color: #95a5a6;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Test Execution Report: VWO Login Page (Negative Scenarios)</h1>
+
+    <table>
+        <tbody>
+            <tr>
+                <th>Project</th>
+                <td>VWO Login Automation</td>
+                <th>Date of Execution</th>
+                <td>2026-03-18</td>
+            </tr>
+            <tr>
+                <th>Executed By</th>
+                <td>QA Automation Team</td>
+                <th>Execution Environment</th>
+                <td>app.vwo.com (Production)</td>
+            </tr>
+            <tr>
+                <th>Test Suite</th>
+                <td><code>tests/vwo_invalid_login.spec.js</code></td>
+                <th>Automation Tool</th>
+                <td>Playwright v1.58+</td>
+            </tr>
+            <tr>
+                <th>Browser</th>
+                <td colspan="3">Chromium (Headless)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>1. Executive Summary</h2>
+    <p>A suite of 5 automated negative test cases was executed against the VWO login page (<code>https://app.vwo.com/#/login</code>). The objective was to validate the application's response to invalid, international, and potentially malicious login inputs.</p>
+
+    <div class="metric-box">
+        <div class="metric">
+            <span class="metric-value">5</span>
+            <span class="metric-label">Total Executed</span>
+        </div>
+        <div class="metric">
+            <span class="metric-value value-pass">0</span>
+            <span class="metric-label">Passed</span>
+        </div>
+        <div class="metric">
+            <span class="metric-value value-fail">5</span>
+            <span class="metric-label">Failed</span>
+        </div>
+        <div class="metric">
+            <span class="metric-value value-fail">0%</span>
+            <span class="metric-label">Pass Rate</span>
+        </div>
+    </div>
+
+    <h2>2. Test Execution Details</h2>
+    <table>
+        <thead>
+            <tr>
+                <th width="10%">TC ID</th>
+                <th width="30%">Test Case Title</th>
+                <th width="15%">Status</th>
+                <th width="45%">Execution Notes / Failure Reason</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>TC-001</strong></td>
+                <td>Invalid Login with Incorrect Standard Credentials</td>
+                <td><span class="fail-text">❌ FAIL</span></td>
+                <td>The test successfully navigated to the login page and entered credentials, but the assertion for the expected error message timed out. The locators for the error notification (e.g., <code>#js-notification-box-msg</code>) may need to be updated to match current DOM elements, or a Captcha blocked the submission.</td>
+            </tr>
+            <tr>
+                <td><strong>TC-002</strong></td>
+                <td>Invalid Login with Arabic Characters</td>
+                <td><span class="fail-text">❌ FAIL</span></td>
+                <td>Same as above. The credentials (<code>مستخدم@example.com</code>) were entered, but the test could not verify the proper UI rejection state.</td>
+            </tr>
+            <tr>
+                <td><strong>TC-003</strong></td>
+                <td>Invalid Login with Chinese Characters</td>
+                <td><span class="fail-text">❌ FAIL</span></td>
+                <td>Same as above. The credentials (<code>测试@example.com</code>) were entered, but the expected error message container was not strictly visible within the timeout.</td>
+            </tr>
+            <tr>
+                <td><strong>TC-004</strong></td>
+                <td>Invalid Login with Missing Credentials</td>
+                <td><span class="fail-text">❌ FAIL</span></td>
+                <td>The test clicked the "Sign in" button with empty fields. The assertion validating the resulting URL (<code>toHaveURL</code>) failed, indicating the behavior or URL might deviate slightly from expectations (e.g., appends a query parameter or prompts native browser validation).</td>
+            </tr>
+            <tr>
+                <td><strong>TC-005</strong></td>
+                <td>Invalid Login via Dummy/Malicious Input (SQL injection)</td>
+                <td><span class="fail-text">❌ FAIL</span></td>
+                <td>The test successfully inputted the SQL payload (<code>' OR 1=1 --</code>), but verifying the error response failed due to the same locator/timing issue seen in TC-001.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Defect Analysis & Recommendations</h2>
+    <p>All failures currently point to environmental or automation-layer issues rather than direct functional defects in the application.</p>
+    
+    <div class="issues-list">
+        <strong>Identified Issues:</strong>
+        <ol>
+            <li><strong>Dynamic Selectors:</strong> The <code>#js-notification-box-msg</code> locator used for error assertions appears to be incorrect or dynamic. We need to inspect the live DOM to find the updated class or ID for the error banners.</li>
+            <li><strong>Bot Protection (WAF/Cloudflare):</strong> VWO employs robust anti-bot measures on their production login page. Automated headless Chrome browsers are often flagged, preventing standard error responses from loading.</li>
+        </ol>
+    </div>
+
+    <div class="recommendations">
+        <strong>Recommended Next Steps:</strong>
+        <ul>
+            <li>Run the tests in <code>--headed</code> mode to visually confirm if a CAPTCHA or blocking screen is triggering.</li>
+            <li>Inspect the VWO DOM manually to refine the error message locators.</li>
+            <li>For true functional testing, use an official staging environment or utilize a testing bypass header if provided by the VWO engineering team.</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        Sign-off: <strong>QA Team</strong>
+    </div>
+</div>
+
+</body>
+</html>
